@@ -87,34 +87,3 @@ cd REPO
 cp .env.example .env   # then edit with production values
 docker compose up -d --build
 ```
-
-## Tips & best practices for production
-
-- Do not commit `.env` or secrets. Use `.env.example` to document variables.
-- Use `restart: unless-stopped` or `restart: on-failure` for containers in `docker-compose.yml`.
-- Put TLS termination in a reverse proxy (Caddy/Traefik/NGINX). Caddy can automatically provision TLS certificates.
-- Limit container privileges and run as non-root inside containers when possible.
-- Consider a simple CI pipeline (GitHub Actions) that builds and pushes images to a registry, then triggers a deploy on the VPS.
-
-## Pushing to GitHub (learning flow)
-
-1. Create a repo on GitHub (or use `gh repo create`).
-2. Add and push the code:
-
-```bash
-git init
-git add .
-git commit -m "learning: production deploy with Docker and VPS"
-git branch -M main
-git remote add origin git@github.com:USERNAME/REPO.git
-git push -u origin main
-```
-
-## Next learning tasks (pick one)
-
-- Add a `.env.example` and minimal instructions — I'll add it for you.
-- Add a GitHub Actions workflow to build & push images to a registry and optionally SSH deploy to your VPS.
-- Add a sample `nginx` reverse-proxy config or a `Caddyfile` for automatic TLS.
-
-Tell me which next task you want and I will add it to the repo and update the checklist.
-
